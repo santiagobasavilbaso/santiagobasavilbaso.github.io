@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santiago Basavilbaso — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent: #8fb4ff;
+    --R: 90vmax;
+    --horizon: 74vh;
+    --sky-1:#070b16;
+    --sky-2:#0e1426;
+    --sky-3:#131a30;
+    --ink:#e6ecfa;
+    --soft:#c8d2e8;
+    --muted:#9aa7c7;
+    --silhouette:#b8c4dc;
+    --dock-right: 3vw;
+    --dock-bottom: 28vh;
+    --char-sink: clamp(10px, 1.8vmin, 20px);
+  }
+
+  *{box-sizing:border-box}
+  html{background:#070b16}
+  html.lock{overflow:hidden}
+  body{
+    margin:0;
+    color:var(--ink);
+    overflow-x:hidden;
+    background:var(--sky-1);
+    font-family:'Montserrat',system-ui,sans-serif;
+  }
+
+  .sky{
+    position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+    background:linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 48%,var(--sky-3) 100%);
+  }
+  #stars{position:absolute; inset:0}
+  .star{
+    position:absolute; border-radius:50%; background:#c9d4e8;
+    animation:twinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
+
+  #glow{
+    position:fixed; z-index:1; left:50%; top:var(--horizon);
+    width:70vmin; height:70vmin; margin:-35vmin 0 0 -35vmin;
+    border-radius:50%; background:var(--accent);
+    filter:blur(90px); opacity:.16; pointer-events:none;
+    transition:background-color .9s ease;
+  }
+
+  .planet-wrap{position:fixed; inset:0; z-index:2; pointer-events:none; overflow:hidden}
+  #planet{
+    position:fixed;
+    width:calc(var(--R) * 2);
+    height:calc(var(--R) * 2);
+    left:50%;
+    top:var(--horizon);
+    margin-left:calc(var(--R) * -1);
+    border-radius:50%;
+    transform-origin:50% 50%;
+    will-change:transform;
+    background:
+      radial-gradient(circle at 50% 50%,
+        #0a0e1a 0%,
+        #111729 55%,
+        #1e2742 80%,
+        #33405f 95%,
+        #46557a 100%);
+    box-shadow:0 0 120px rgba(70,85,122,.18) inset;
+  }
+
+  .crater{
+    position:absolute; left:50%; top:50%; width:0; height:0;
+    transform:rotate(var(--a)) translateY(calc((var(--R) * -1) + var(--d, 46px)));
+  }
+  .crater::before{
+    content:""; position:absolute; left:50%; top:50%;
+    width:var(--w,10vmax); height:var(--h,3.2vmax);
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:rgba(7,11,22,.28);
+    box-shadow:inset 0 0 24px rgba(7,11,22,.35);
+  }
+
+  .deco{
+    position:absolute; left:50%; top:50%; width:0; height:0;
+    transform:rotate(var(--a)) translateY(calc((var(--R) * -1) + 2px));
+    color:#8fa0c4; opacity:.72;
+  }
+  .deco-inner{
+    position:absolute; left:0; top:0;
+    width:clamp(34px,5vmin,56px);
+    transform:translate(-50%,-100%);
+  }
+  .deco svg{display:block; width:100%; height:auto; fill:currentColor}
+
+  /* ---------- PERSONAJES (PNG) ---------- */
+  .char{
+    position:absolute; left:50%; top:50%; width:0; height:0;
+    transform:rotate(var(--a)) translateY(calc(var(--R) * -1));
+    opacity:0;
+    will-change:opacity;
+  }
+  .char-inner.pic{
+    position:absolute;
+    left:0;
+    bottom: calc(var(--sink, var(--char-sink)) * -1);
+    transform:translateX(-50%);
+    height:clamp(110px, 22vmin, 260px);
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+  }
+  .char-inner.pic img{
+    display:block;
+    height:100%;
+    width:auto;
+    max-width:70vw;
+    object-fit:contain;
+    user-select:none;
+    pointer-events:none;
+    filter:drop-shadow(0 0 16px rgba(184,196,220,.14));
+  }
+
+  /* ---------- IMAGEN DE CIERRE (PRINCIPITO VOLANDO) ---------- */
+  #closing-image{
+    position:fixed;
+    left:50%;
+    top:58vh;
+    transform:translate(-50%,-50%);
+    z-index:3;
+    pointer-events:none;
+    opacity:0;
+    will-change:opacity;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:min(68vw, 720px);
+  }
+  #closing-image img{
+    display:block;
+    width:100%;
+    height:auto;
+    max-height:36vh;
+    object-fit:contain;
+    filter:drop-shadow(0 0 28px rgba(184,196,220,.16));
+  }
+  #closing-image .placeholder-text{
+    display:none;
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1rem,2vw,1.4rem);
+    color:var(--muted);
+    text-align:center;
+    border:1px dashed rgba(184,196,220,.3);
+    border-radius:8px;
+    padding:2em 2.4em;
+    line-height:1.4;
+  }
+  #closing-image.placeholder .placeholder-text{display:block}
+  #closing-image.placeholder img{display:none}
+
+  /* ---------- TEXTOS ---------- */
+  .text-layer{
+    position:fixed; top:0; left:0; right:0; height:68vh;
+    z-index:5; pointer-events:none;
+  }
+  .panel{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding:2vh 6vw;
+    opacity:0; visibility:hidden;
+    pointer-events:none;
+    will-change:opacity, transform;
+    gap:.5em;
+  }
+  .panel[data-i="7"]{
+    justify-content:flex-start;
+    padding-top:7vh;
+  }
+  .dialogue{max-width:780px; margin:0}
+  .line{
+    margin:.16em 0;
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1.15rem,2.4vw,1.6rem);
+    line-height:1.36;
+    color:var(--soft);
+  }
+  .line.quote-big{
+    font-style:italic;
+    color:#dfe6f8;
+    font-size:clamp(1.3rem,2.9vw,1.95rem);
+    line-height:1.28;
+    margin-bottom:.25em;
+  }
+
+  /* Reflexión final destacada */
+  .dialogue.closing-dialogue{max-width:860px}
+  .closing-dialogue .line{
+    font-size:clamp(1.45rem,3.2vw,2.2rem);
+    line-height:1.3;
+    color:#eef3ff;
+  }
+  .closing-dialogue .line.quote-big{
+    font-style:italic;
+    color:#ffffff;
+    font-size:clamp(1.55rem,3.5vw,2.4rem);
+    line-height:1.25;
+    margin-bottom:.28em;
+  }
+
+  /* ---------- PORTADA ---------- */
+  .hero-title{
+    display:flex; flex-direction:column; align-items:center;
+    gap:.25em;
+    margin-bottom:.7em;
+  }
+  .hero-title::after{
+    content:"";
+    width:72px; height:1px;
+    background:var(--accent);
+    opacity:.55;
+    margin-top:.6em;
+  }
+  .hero-kicker{
+    margin:0;
+    font-family:'Montserrat',sans-serif;
+    font-size:clamp(.6rem,1.15vw,.74rem);
+    font-weight:500;
+    letter-spacing:.42em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+  .hero-name{
+    margin:0;
+    font-family:'Montserrat',sans-serif;
+    font-weight:300;
+    font-size:clamp(1.3rem,3.3vw,2.25rem);
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    line-height:1.1;
+    color:var(--ink);
+    text-align:center;
+  }
+
+  /* ---------- WORK CARD ---------- */
+  .work-card{
+    display:flex;
+    align-items:center;
+    gap:1em;
+    padding:.55em;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(184,196,220,.16);
+    border-radius:6px;
+    cursor:pointer;
+    font-family:inherit;
+    color:inherit;
+    text-align:left;
+    transition:transform .25s ease, border-color .25s ease, background-color .25s ease;
+    pointer-events:auto;
+  }
+  .work-card:hover{
+    transform:translateY(-2px);
+    border-color:var(--accent);
+    background:rgba(255,255,255,.06);
+  }
+  .work-card:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+  .work-thumb{
+    flex:0 0 auto;
+    width:clamp(110px, 16vw, 150px);
+    aspect-ratio:16/10;
+    border-radius:4px;
+    overflow:hidden;
+    background:#0a0e1a;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .work-thumb img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .thumb-ph{
+    width:100%; height:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    background:
+      linear-gradient(135deg, rgba(184,196,220,.08), rgba(184,196,220,.02)),
+      repeating-linear-gradient(45deg, rgba(184,196,220,.04) 0 6px, transparent 6px 12px);
+    border:1px dashed rgba(184,196,220,.28);
+    color:rgba(184,196,220,.55);
+    font-size:.55rem; font-weight:500; letter-spacing:.2em;
+    text-transform:uppercase;
+    padding:6px;
+  }
+  .thumb-ph svg{opacity:.7}
+
+  .work-info{
+    display:flex; flex-direction:column; gap:3px;
+    min-width:0;
+    flex:1 1 auto;
+  }
+  .work-tag{
+    font-family:'Montserrat',sans-serif;
+    font-size:.58rem; font-weight:500;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+  .work-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1rem,1.5vw,1.15rem);
+    line-height:1.2;
+    color:var(--ink);
+  }
+  .work-hint{
+    font-family:'Montserrat',sans-serif;
+    font-size:.55rem; font-weight:500;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-top:2px;
+  }
+
+  /* ---------- DOCK FIJO DE FICHAS Y CTA ---------- */
+  #work-dock{
+    position:fixed;
+    right:var(--dock-right);
+    bottom:var(--dock-bottom);
+    z-index:7;
+    width:0;
+    height:0;
+    pointer-events:none;
+  }
+  #work-dock .work-card{
+    position:absolute;
+    right:0;
+    bottom:0;
+    margin:0;
+    width:min(440px, 80vw);
+    max-width:none;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s ease, transform .25s ease, border-color .25s ease, background-color .25s ease;
+  }
+  #work-dock .work-thumb{
+    width:clamp(110px, 13vw, 150px);
+  }
+
+  .cta{
+    pointer-events:auto;
+    display:inline-block;
+    padding:1em 2.1em;
+    border:1px solid var(--accent);
+    color:var(--accent);
+    background:rgba(143,180,255,.07);
+    text-decoration:none;
+    font-family:'Montserrat',sans-serif;
+    font-size:.78rem;
+    font-weight:500;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    transition:all .3s ease;
+    border-radius:3px;
+    box-shadow:0 0 24px rgba(143,180,255,.12);
+  }
+  .cta:hover{
+    background:var(--accent);
+    color:#070b16;
+    transform:translateY(-2px);
+  }
+  #work-dock .cta-dock{
+    position:absolute;
+    right:0;
+    bottom:0;
+    margin:0;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s ease, background-color .3s ease, color .3s ease, transform .25s ease, border-color .3s ease;
+  }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox{
+    position:fixed; inset:0; z-index:100;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(7,11,22,.86);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    padding:4vh 4vw;
+    opacity:0; visibility:hidden;
+    transition:opacity .25s ease, visibility .25s ease;
+  }
+  .lightbox.open{opacity:1; visibility:visible}
+  .lightbox-inner{
+    position:relative;
+    display:flex; flex-direction:column;
+    max-width:min(900px, 92vw);
+    max-height:92vh;
+    width:100%;
+    background:#0e1426;
+    border:1px solid rgba(184,196,220,.18);
+    border-radius:8px;
+    overflow:hidden;
+    transform:scale(.96);
+    transition:transform .3s ease;
+  }
+  .lightbox.open .lightbox-inner{transform:scale(1)}
+  .lightbox-close{
+    position:absolute; top:12px; right:12px;
+    width:36px; height:36px;
+    border-radius:50%;
+    background:rgba(7,11,22,.75);
+    border:1px solid rgba(184,196,220,.3);
+    color:var(--ink);
+    font-size:1.2rem;
+    line-height:1;
+    cursor:pointer;
+    z-index:2;
+    transition:background-color .2s, border-color .2s;
+  }
+  .lightbox-close:hover{background:var(--accent); color:#070b16; border-color:var(--accent)}
+  .lightbox-media{
+    width:100%;
+    background:#070b16;
+    display:flex; align-items:center; justify-content:center;
+    min-height:200px;
+    max-height:55vh;
+    overflow:hidden;
+  }
+  .lightbox-media img{
+    width:100%; height:auto; max-height:55vh; object-fit:contain; display:block;
+  }
+  .lightbox-media .thumb-ph{
+    min-height:280px;
+    font-size:.7rem;
+  }
+  .lightbox-text{
+    padding:1.4em 1.6em 1.6em;
+    display:flex; flex-direction:column; gap:.5em;
+    overflow-y:auto;
+  }
+  .lightbox-text .work-tag{font-size:.62rem}
+  .lightbox-text .work-title{
+    font-size:clamp(1.1rem, 1.9vw, 1.35rem);
+    margin:0;
+    font-weight:500;
+  }
+  .work-how{
+    margin:.2em 0 0;
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(.98rem, 1.55vw, 1.1rem);
+    line-height:1.45;
+    color:var(--soft);
+  }
+
+  /* ---------- SCROLL ---------- */
+  #scroll-space{width:100%; height:800vh; pointer-events:none}
+  #hint{
+    position:fixed; z-index:6; left:50%; bottom:2.2vh;
+    transform:translateX(-50%);
+    font-size:.58rem; font-weight:500; letter-spacing:.34em;
+    text-transform:uppercase; color:var(--muted);
+    opacity:.65; transition:opacity .5s ease;
+    animation:float 2.6s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+
+  @media (max-width:640px){
+    :root{
+      --horizon:72vh;
+      --dock-right:2vw;
+      --dock-bottom:30vh;
+      --char-sink: clamp(8px, 2vmin, 14px);
+    }
+    .text-layer{height:66vh}
+    .char-inner.pic{height:clamp(90px, 20vmin, 170px)}
+    .line{font-size:clamp(1.1rem, 5.2vw, 1.35rem); line-height:1.32}
+    .line.quote-big{font-size:clamp(1.25rem, 5.8vw, 1.6rem); line-height:1.25}
+    .closing-dialogue .line{font-size:clamp(1.2rem, 5.6vw, 1.55rem); line-height:1.28}
+    .closing-dialogue .line.quote-big{font-size:clamp(1.32rem, 6.2vw, 1.75rem); line-height:1.22}
+    .hero-name{font-size:clamp(1.05rem, 5.4vw, 1.5rem); letter-spacing:.14em}
+    .hero-kicker{letter-spacing:.3em}
+    #work-dock .work-card{width:min(310px, 80vw); padding:.45em; gap:.55em}
+    #work-dock .work-thumb{width:70px}
+    #work-dock .work-tag{font-size:.5rem; letter-spacing:.16em}
+    #work-dock .work-title{font-size:.9rem}
+    #work-dock .work-hint{font-size:.48rem; letter-spacing:.16em}
+    #work-dock .cta-dock{padding:.85em 1.4em; font-size:.68rem; letter-spacing:.22em}
+    #closing-image{top:59vh; width:84vw}
+    #closing-image img{max-height:30vh}
+    .panel[data-i="7"]{padding-top:5vh}
+  }
+  @media (max-height:700px){
+    .char-inner.pic{height:clamp(80px, 18vmin, 150px)}
+    .line{font-size:clamp(1rem, 2vw, 1.25rem)}
+    .line.quote-big{font-size:clamp(1.15rem, 2.4vw, 1.55rem)}
+    .closing-dialogue .line{font-size:clamp(1.15rem, 2.6vw, 1.75rem)}
+    .closing-dialogue .line.quote-big{font-size:clamp(1.25rem, 2.8vw, 1.9rem)}
+    .hero-name{font-size:clamp(1.15rem, 2.6vw, 1.75rem)}
+    #work-dock{--dock-bottom:26vh}
+    #work-dock .work-card{width:min(380px, 78vw)}
+    #work-dock .work-thumb{width:100px}
+    #closing-image{top:58vh}
+    #closing-image img{max-height:30vh}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .star{animation:none; opacity:.6}
+    #hint{animation:none}
+  }
+</style>
+</head>
+<body>
+
+  <div class="sky"><div id="stars"></div></div>
+  <div id="glow"></div>
+
+  <div class="planet-wrap">
+    <div id="planet">
+      <div class="crater" style="--a:-30deg; --d:52px; --w:11vmax; --h:3.4vmax"></div>
+      <div class="crater" style="--a:-14deg; --d:78px; --w:8vmax; --h:2.6vmax"></div>
+      <div class="crater" style="--a:5deg;   --d:60px; --w:9vmax; --h:3vmax"></div>
+      <div class="crater" style="--a:21deg;  --d:44px; --w:12vmax; --h:3.6vmax"></div>
+      <div class="crater" style="--a:38deg;  --d:70px; --w:8vmax; --h:2.6vmax"></div>
+      <div class="crater" style="--a:55deg;  --d:58px; --w:10vmax; --h:3.2vmax"></div>
+      <div class="crater" style="--a:70deg;  --d:46px; --w:9vmax; --h:3vmax"></div>
+      <div class="crater" style="--a:86deg;  --d:66px; --w:11vmax; --h:3.4vmax"></div>
+
+      <div class="deco" style="--a:-21deg"><div class="deco-inner"><svg viewBox="0 0 60 70"><path d="M30 70 Q29 40 30 20" stroke="currentColor" stroke-width="3" fill="none"/><path d="M30 40 Q10 34 8 18 Q26 18 30 36 Z"/><path d="M30 50 Q50 44 52 28 Q34 28 30 46 Z"/><path d="M30 26 Q18 18 20 4 Q32 8 30 24 Z"/><path d="M30 34 Q42 26 40 12 Q28 16 30 32 Z"/></svg></div></div>
+      <div class="deco" style="--a:-6deg"><div class="deco-inner"><svg viewBox="0 0 60 70"><path d="M30 70 Q29 40 30 20" stroke="currentColor" stroke-width="3" fill="none"/><path d="M30 42 Q12 34 10 18 Q28 20 30 38 Z"/><path d="M30 54 Q48 46 50 30 Q32 32 30 50 Z"/></svg></div></div>
+      <div class="deco" style="--a:6deg"><div class="deco-inner"><svg viewBox="0 0 60 70"><path d="M30 70 Q29 40 30 20" stroke="currentColor" stroke-width="3" fill="none"/><path d="M30 40 Q10 34 8 18 Q26 18 30 36 Z"/><path d="M30 50 Q50 44 52 28 Q34 28 30 46 Z"/><path d="M30 26 Q18 18 20 4 Q32 8 30 24 Z"/></svg></div></div>
+      <div class="deco" style="--a:18deg"><div class="deco-inner"><svg viewBox="0 0 60 70"><path d="M30 70 Q29 40 30 20" stroke="currentColor" stroke-width="3" fill="none"/><path d="M30 42 Q12 34 10 18 Q28 20 30 38 Z"/><path d="M30 54 Q48 46 50 30 Q32 32 30 50 Z"/><path d="M30 24 Q20 16 22 4 Q34 8 30 22 Z"/></svg></div></div>
+      <div class="deco" style="--a:30deg"><div class="deco-inner"><svg viewBox="0 0 60 70"><path d="M30 70 Q29 40 30 20" stroke="currentColor" stroke-width="3" fill="none"/><path d="M30 40 Q10 34 8 18 Q26 18 30 36 Z"/><path d="M30 50 Q50 44 52 28 Q34 28 30 46 Z"/></svg></div></div>
+      <div class="deco" style="--a:42deg"><div class="deco-inner"><svg viewBox="0 0 60 70"><path d="M30 70 Q29 40 30 20" stroke="currentColor" stroke-width="3" fill="none"/><path d="M30 42 Q12 34 10 18 Q28 20 30 38 Z"/><path d="M30 54 Q48 46 50 30 Q32 32 30 50 Z"/></svg></div></div>
+      <div class="deco" style="--a:54deg"><div class="deco-inner"><svg viewBox="0 0 60 70"><path d="M30 70 Q29 40 30 20" stroke="currentColor" stroke-width="3" fill="none"/><path d="M30 40 Q10 34 8 18 Q26 18 30 36 Z"/><path d="M30 50 Q50 44 52 28 Q34 28 30 46 Z"/><path d="M30 26 Q18 18 20 4 Q32 8 30 24 Z"/></svg></div></div>
+      <div class="deco" style="--a:66deg"><div class="deco-inner"><svg viewBox="0 0 60 70"><path d="M30 70 Q29 40 30 20" stroke="currentColor" stroke-width="3" fill="none"/><path d="M30 42 Q12 34 10 18 Q28 20 30 38 Z"/><path d="M30 54 Q48 46 50 30 Q32 32 30 50 Z"/></svg></div></div>
+      <div class="deco" style="--a:78deg"><div class="deco-inner"><svg viewBox="0 0 60 70"><path d="M30 70 Q29 40 30 20" stroke="currentColor" stroke-width="3" fill="none"/><path d="M30 40 Q10 34 8 18 Q26 18 30 36 Z"/><path d="M30 50 Q50 44 52 28 Q34 28 30 46 Z"/></svg></div></div>
+
+      <!-- PERSONAJES EN EL HORIZONTE (7) -->
+      <div class="char" style="--a:0deg">
+        <div class="char-inner pic"><img src="img/principito.png" alt="El Principito"></div>
+      </div>
+      <div class="char" style="--a:12deg">
+        <div class="char-inner pic"><img src="img/zorro.png" alt="El Zorro"></div>
+      </div>
+      <div class="char" style="--a:24deg">
+        <div class="char-inner pic"><img src="img/farolero.png" alt="El Farolero"></div>
+      </div>
+      <div class="char" style="--a:36deg">
+        <div class="char-inner pic"><img src="img/geografo.png" alt="El Geógrafo"></div>
+      </div>
+      <div class="char" style="--a:48deg">
+        <div class="char-inner pic"><img src="img/baobabs.png" alt="Los pequeños baobabs" onerror="this.src='img/ejecutivo.png'"></div>
+      </div>
+      <div class="char" style="--a:60deg">
+        <div class="char-inner pic"><img src="img/rosa.png" alt="La Rosa"></div>
+      </div>
+      <div class="char" style="--a:72deg">
+        <div class="char-inner pic"><img src="img/rey.png" alt="El Rey"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- IMAGEN DE CIERRE: PRINCIPITO VOLANDO CON GAVIOTAS -->
+  <div id="closing-image" aria-hidden="true">
+    <img src="img/principito-volando.png" alt="El Principito volando con las gaviotas"
+         onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');">
+    <div class="placeholder-text">
+      Principito volando con gaviotas<br>
+      <span style="font-size:.75em; opacity:.7">(agregar img/principito-volando.png)</span>
+    </div>
+  </div>
+
+  <!-- TEXTOS -->
+  <div class="text-layer">
+
+    <!-- 0 · Portada -->
+    <section class="panel" data-i="0">
+      <div class="hero-title">
+        <p class="hero-kicker">Portfolio</p>
+        <h1 class="hero-name">Santiago Basavilbaso</h1>
+      </div>
+      <div class="dialogue">
+        <p class="line">— Los adultos vieron un sombrero.</p>
+        <p class="line">— Yo vi una boa que digería un elefante.</p>
+        <p class="line">— Después vi algo más: el sistema dentro del caos.</p>
+      </div>
+    </section>
+
+    <!-- 1 · Argemofin (Zorro) -->
+    <section class="panel" data-i="1">
+      <div class="dialogue">
+        <p class="line">— Domestícame —dijo el Zorro.</p>
+        <p class="line">— ¿Qué significa?</p>
+        <p class="line">— Es una cosa demasiado olvidada —dijo el Zorro—. Significa crear lazos.</p>
+        <p class="line">— ¿Y qué es crear lazos?</p>
+        <p class="line">— Tú serás para mí único en el mundo. Yo seré para ti único en el mundo.</p>
+        <p class="line">— Tú te has vuelto responsable para siempre de lo que has domesticado —dijo el Zorro.</p>
+      </div>
+    </section>
+
+    <!-- 2 · Radatti 1 (Farolero) -->
+    <section class="panel" data-i="2">
+      <div class="dialogue">
+        <p class="line">— Antes —dijo el farolero— se encendía por la mañana y se apagaba por la noche. El resto del día podía descansar y el resto de la noche podía dormir.</p>
+        <p class="line">— Ahora el planeta gira tan de prisa que ya no tiene tiempo de descansar.</p>
+        <p class="line">— Es la consigna —dijo el farolero.</p>
+      </div>
+    </section>
+
+    <!-- 3 · SEGEMAR Mapoteca (Geógrafo) -->
+    <section class="panel" data-i="3">
+      <div class="dialogue">
+        <p class="line">— Soy geógrafo —dijo el anciano.</p>
+        <p class="line">— ¿Y qué es un geógrafo?</p>
+        <p class="line">— Es un sabio que sabe dónde están los mares, los ríos, las ciudades, las montañas y los desiertos.</p>
+        <p class="line">— ¡Por fin un oficio de verdad! —dijo el principito.</p>
+        <p class="line">— ¿Y adónde me aconsejas que vaya?</p>
+        <p class="line">— A la Tierra —respondió el geógrafo—. Tiene buena reputación.</p>
+      </div>
+    </section>
+
+    <!-- 4 · SEGEMAR Neotectónica (Baobabs) -->
+    <section class="panel" data-i="4">
+      <div class="dialogue">
+        <p class="line">— Es una cuestión de disciplina —me explicó más tarde el principito—. Cuando se termina de hacer el aseo de la mañana, hay que hacer también el aseo del planeta.</p>
+        <p class="line">— Hay que arrancar los baobabs mientras son pequeños —agregó—. Son muy pequeños al principio. Es fácil arrancarlos.</p>
+        <p class="line">— ¿Y si se los deja crecer?</p>
+        <p class="line">— Si se los deja crecer, ya no se pueden arrancar nunca —dijo el principito—. Invaden todo el planeta. Sus raíces horadan el planeta de parte a parte.</p>
+        <p class="line">— Y si el planeta es demasiado pequeño y los baobabs son demasiados —continué—, acaban por hacerlo estallar.</p>
+      </div>
+    </section>
+
+    <!-- 5 · Radatti 2 (Rosa) -->
+    <section class="panel" data-i="5">
+      <div class="dialogue">
+        <p class="line">— Te quiero —dijo la rosa.</p>
+        <p class="line">— ¿Y por qué no lo dijiste antes?</p>
+        <p class="line">— Porque los hombres no saben querer —dijo la rosa—. ¡Uno no debería escucharlas!</p>
+        <p class="line">— ¿Y si uno aprende?</p>
+        <p class="line">— Debí adivinarla por su perfume, por su perfume.</p>
+      </div>
+    </section>
+
+    <!-- 6 · RTA (Rey) -->
+    <section class="panel" data-i="6">
+      <div class="dialogue">
+        <p class="line">— ¡Ah, he aquí un súbdito! —exclamó el rey cuando divisó al principito.</p>
+        <p class="line">— Acércate, para que te vea mejor.</p>
+        <p class="line">— Hay que pedir a cada uno lo que cada uno puede dar —continuó el rey.</p>
+      </div>
+    </section>
+
+    <!-- 7 · Cierre -->
+    <section class="panel" data-i="7">
+      <div class="dialogue closing-dialogue">
+        <p class="line quote-big">«Lo esencial es invisible a los ojos —repitió el principito, para acordarse.»</p>
+        <p class="line">— Lo que embellece al desierto —dijo el principito— es que esconde un pozo en cualquier parte.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- DOCK FIJO DE FICHAS + CTA DE CIERRE -->
+  <aside id="work-dock" aria-hidden="true">
+    <button class="work-card" data-work="1" aria-label="Ver ficha del proyecto">
+      <div class="work-thumb" data-thumb="1"></div>
+      <div class="work-info">
+        <span class="work-tag">Argemofin · 1995</span>
+        <span class="work-title">Manual de Procedimientos</span>
+        <span class="work-hint">Ver ficha →</span>
+      </div>
+    </button>
+    <button class="work-card" data-work="2" aria-label="Ver ficha del proyecto">
+      <div class="work-thumb" data-thumb="2"></div>
+      <div class="work-info">
+        <span class="work-tag">Radatti Subastas · 1997</span>
+        <span class="work-title">Gestión de Subastas</span>
+        <span class="work-hint">Ver ficha →</span>
+      </div>
+    </button>
+    <button class="work-card" data-work="3" aria-label="Ver ficha del proyecto">
+      <div class="work-thumb" data-thumb="3"></div>
+      <div class="work-info">
+        <span class="work-tag">SEGEMAR · 2007</span>
+        <span class="work-title">Mapoteca</span>
+        <span class="work-hint">Ver ficha →</span>
+      </div>
+    </button>
+    <button class="work-card" data-work="4" aria-label="Ver ficha del proyecto">
+      <div class="work-thumb" data-thumb="4"></div>
+      <div class="work-info">
+        <span class="work-tag">SEGEMAR · 2007</span>
+        <span class="work-title">Proyecto Neotectónica</span>
+        <span class="work-hint">Ver ficha →</span>
+      </div>
+    </button>
+    <button class="work-card" data-work="5" aria-label="Ver ficha del proyecto">
+      <div class="work-thumb" data-thumb="5"></div>
+      <div class="work-info">
+        <span class="work-tag">Radatti · 2012</span>
+        <span class="work-title">Sistema de Subastas Electrónicas</span>
+        <span class="work-hint">Ver ficha →</span>
+      </div>
+    </button>
+    <button class="work-card" data-work="6" aria-label="Ver ficha del proyecto">
+      <div class="work-thumb" data-thumb="6"></div>
+      <div class="work-info">
+        <span class="work-tag">RTA · 2021</span>
+        <span class="work-title">Gestión Documental</span>
+        <span class="work-hint">Ver ficha →</span>
+      </div>
+    </button>
+
+    <!-- CTA en el mismo lugar que las fichas -->
+    <a class="cta cta-dock" href="mailto:hola@tudominio.com">Escribime</a>
+  </aside>
+
+  <div id="hint">Deslizá para viajar</div>
+  <div id="scroll-space" aria-hidden="true"></div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" aria-label="Cerrar">×</button>
+      <div class="lightbox-media" id="lbMedia"></div>
+      <div class="lightbox-text">
+        <span class="work-tag" id="lbTag"></span>
+        <h3 class="work-title" id="lbTitle"></h3>
+        <p class="work-how" id="lbHow"></p>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  const root = document.documentElement;
+  const planet = document.getElementById('planet');
+  const panels = Array.from(document.querySelectorAll('.panel'));
+  const chars = Array.from(document.querySelectorAll('.char'));
+  const dockCards = Array.from(document.querySelectorAll('#work-dock .work-card'));
+  const dockCta = document.querySelector('#work-dock .cta-dock');
+  const closingImg = document.getElementById('closing-image');
+  const N = panels.length; // 8
+  const SPACING = 12;
+
+  const accents = [
+    '#8fb4ff', // 0 portada
+    '#d9b25f', // 1 zorro / argemofin
+    '#f2a65a', // 2 farolero / radatti 1
+    '#6fc3a8', // 3 geógrafo / mapoteca
+    '#7fa6c9', // 4 baobabs / neotectónica
+    '#c98aa8', // 5 rosa / radatti 2
+    '#d05a5a', // 6 rey / rta
+    '#9fb8ff'  // 7 cierre
+  ];
+
+  const WORKS = {
+    1: {
+      img: null,
+      tag: 'Argemofin · 1995',
+      title: 'Manual de Procedimientos',
+      how: 'Relevé procesos con cada área, mapeé el flujo real de operaciones y redacté el manual de procedimientos de la empresa. Cada tarea quedó documentada y consultable, sin depender de la memoria de una sola persona. Fue mi primera experiencia formal con Organización y Métodos y el punto de partida de todo lo que vino después.'
+    },
+    2: {
+      img: null,
+      tag: 'Radatti Subastas · 1997',
+      title: 'Gestión de Subastas',
+      how: 'Legajos en Access, sitio web propio con consultas dinámicas, generación automática de volantes. Cada subasta —con cientos de vehículos y propiedades mensuales— pasó de un cuello de botella a un proceso ordenado y predecible.'
+    },
+    3: {
+      img: null,
+      tag: 'SEGEMAR · 2007',
+      title: 'Mapoteca',
+      how: 'Inventario y clasificación de mapas históricos. Dos PCs con Windows 98, sin red, con diskettes. Sistema de carga con código de colores entre la geógrafa y el dataentry. Consulta por coordenadas geográficas con XML y Flash. El impacto fue inmediato: los geólogos empezaron a consultar el inventario sin depender de la memoria de quien se jubilaba.'
+    },
+    4: {
+      img: null,
+      tag: 'SEGEMAR · 2007',
+      title: 'Proyecto Neotectónica',
+      how: 'La misma disciplina del principito con los baobabs: conocer las raíces profundas antes de que se vuelvan un problema. Relevé el sistema anterior y rediseñé el modelo en tres niveles —Bloques, Fallas y Trazas—, con formularios validados, reportes PDF y consultas dinámicas. Quince años después, la estructura sigue vigente como núcleo operativo del organismo e integrada al visor SIGAM: mapear las fallas de la tierra para saber dónde puede partirse el planeta, y prevenirlo.'
+    },
+    5: {
+      img: null,
+      tag: 'Radatti · 2012',
+      title: 'Sistema de Subastas Electrónicas',
+      how: 'Sistema de gestión para entidades financieras: usuarios, roles y permisos para consultar legajos y documentación histórica en tiempo real. Después, plataforma propia de subastas por streaming con ofertas en vivo — NodeJS + socket.io en local, aprendizaje de infraestructura y escalabilidad. El martillero recuperó el vínculo directo con su gente.'
+    },
+    6: {
+      img: null,
+      tag: 'RTA · 2021',
+      title: 'Gestión Documental',
+      how: 'Modelo de datos concurrente para reemplazar el cuello de botella contractual. Script que extrajo datos filiatorios de miles de borradores recorriendo carpetas; modelo con diez tablas y más de 5000 registros por tabla principal; digitalización con OCR de cajas enteras; clasificación en tres temas (Infraestructura, Producción, RRHH) y capas transversales. Resultado: contratos listos para firmar en un día y búsqueda histórica en tiempo real.'
+    }
+  };
+
+  function renderThumb(el, work) {
+    if (work.img) {
+      el.innerHTML = '<img src="' + work.img + '" alt="' + work.title + '" loading="lazy">';
+    } else {
+      el.innerHTML =
+        '<div class="thumb-ph">' +
+          '<svg viewBox="0 0 40 40" width="26" height="26" aria-hidden="true">' +
+            '<rect x="4" y="10" width="32" height="22" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
+            '<line x1="4" y1="18" x2="36" y2="18" stroke="currentColor" stroke-width="1.2"/>' +
+            '<line x1="14" y1="18" x2="14" y2="32" stroke="currentColor" stroke-width="1.2"/>' +
+            '<circle cx="9" cy="14" r="1" fill="currentColor"/>' +
+            '<circle cx="14" cy="14" r="1" fill="currentColor"/>' +
+            '<circle cx="19" cy="14" r="1" fill="currentColor"/>' +
+          '</svg>' +
+          '<span>Captura · reemplazar</span>' +
+        '</div>';
+    }
+  }
+
+  document.querySelectorAll('[data-thumb]').forEach(function(el){
+    const idx = Number(el.dataset.thumb);
+    const work = WORKS[idx];
+    if (work) renderThumb(el, work);
+  });
+
+  const lb = document.getElementById('lightbox');
+  const lbMedia = document.getElementById('lbMedia');
+  const lbTag = document.getElementById('lbTag');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbHow = document.getElementById('lbHow');
+  const lbClose = lb.querySelector('.lightbox-close');
+
+  function openLightbox(idx) {
+    const work = WORKS[idx];
+    if (!work) return;
+    lbTag.textContent = work.tag;
+    lbTitle.textContent = work.title;
+    lbHow.textContent = work.how;
+    renderThumb(lbMedia, work);
+    lb.hidden = false;
+    requestAnimationFrame(function(){ lb.classList.add('open'); });
+    root.classList.add('lock');
+    lbClose.focus();
+  }
+  function closeLightbox() {
+    lb.classList.remove('open');
+    root.classList.remove('lock');
+    setTimeout(function(){ lb.hidden = true; }, 260);
+  }
+
+  document.querySelectorAll('.work-card').forEach(function(card){
+    card.addEventListener('click', function(){
+      openLightbox(Number(card.dataset.work));
+    });
+  });
+  lbClose.addEventListener('click', closeLightbox);
+  lb.addEventListener('click', function(e){
+    if (e.target === lb) closeLightbox();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
+  });
+
+  const scrollSpace = document.getElementById('scroll-space');
+  scrollSpace.style.height = (N * 100) + 'vh';
+
+  const starsWrap = document.getElementById('stars');
+  let html = '';
+  for (let i = 0; i < 230; i++) {
+    const x = (Math.random() * 100).toFixed(2);
+    const y = (Math.random() * 82).toFixed(2);
+    const size = (Math.random() * 1.7 + 0.5).toFixed(2);
+    const dur = (Math.random() * 4 + 2.5).toFixed(2);
+    const delay = (Math.random() * 5).toFixed(2);
+    html += '<span class="star" style="left:' + x + '%;top:' + y + '%;width:' + size + 'px;height:' + size + 'px;animation-duration:' + dur + 's;animation-delay:-' + delay + 's"></span>';
+  }
+  starsWrap.innerHTML = html;
+
+  const hint = document.getElementById('hint');
+
+  let target = 0;
+  let current = 0;
+  let rotCurrent = 0;
+  let activeAccent = -1;
+
+  function updateScroll(){
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    target = p * (N - 1);
+    if (hint) hint.style.opacity = p > 0.015 ? '0' : '';
+  }
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  window.addEventListener('resize', updateScroll);
+  updateScroll();
+
+  function tick(){
+    const ease = 0.09;
+    current += (target - current) * ease;
+
+    const rotTarget = -current * SPACING;
+    rotCurrent += (rotTarget - rotCurrent) * ease;
+    planet.style.transform = 'rotate(' + rotCurrent.toFixed(3) + 'deg)';
+
+    for (let i = 0; i < N; i++){
+      const d = Math.abs(current - i);
+      let o = Math.max(0, 1 - d * 1.25);
+      o = o * o * (3 - 2 * o);
+      const panel = panels[i];
+      panel.style.opacity = o.toFixed(3);
+      panel.style.visibility = o > 0.012 ? 'visible' : 'hidden';
+      panel.style.transform = 'translateY(' + ((current - i) * 18).toFixed(2) + 'px)';
+      panel.style.pointerEvents = o > 0.6 ? 'auto' : 'none';
+
+      if (i < chars.length) {
+        const charEl = chars[i];
+        let charOp = Math.max(0, 1 - d * 1.15);
+        charOp = charOp * charOp * (3 - 2 * charOp);
+        charEl.style.opacity = charOp.toFixed(3);
+      }
+    }
+
+    if (closingImg) {
+      const d7 = Math.abs(current - (N - 1));
+      let op7 = Math.max(0, 1 - d7 * 1.2);
+      op7 = op7 * op7 * (3 - 2 * op7);
+      closingImg.style.opacity = op7.toFixed(3);
+    }
+
+    let nearest = Math.round(current);
+    if (nearest < 0) nearest = 0;
+    if (nearest > N - 1) nearest = N - 1;
+
+    dockCards.forEach(function(card){
+      const idx = Number(card.dataset.work);
+      if (idx === nearest && WORKS[idx]) {
+        const d = Math.abs(current - nearest);
+        let op = Math.max(0, 1 - d * 2);
+        op = op * op * (3 - 2 * op);
+        card.style.opacity = op.toFixed(3);
+        card.style.pointerEvents = op > 0.5 ? 'auto' : 'none';
+      } else {
+        card.style.opacity = '0';
+        card.style.pointerEvents = 'none';
+      }
+    });
+
+    // CTA en el dock cuando llega el cierre (capítulo 7)
+    if (dockCta) {
+      if (nearest === N - 1) {
+        const d = Math.abs(current - (N - 1));
+        let op = Math.max(0, 1 - d * 2);
+        op = op * op * (3 - 2 * op);
+        dockCta.style.opacity = op.toFixed(3);
+        dockCta.style.pointerEvents = op > 0.5 ? 'auto' : 'none';
+      } else {
+        dockCta.style.opacity = '0';
+        dockCta.style.pointerEvents = 'none';
+      }
+    }
+
+    if (nearest !== activeAccent){
+      activeAccent = nearest;
+      root.style.setProperty('--accent', accents[nearest] || accents[0]);
+    }
+
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
