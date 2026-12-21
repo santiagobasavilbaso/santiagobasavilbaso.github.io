@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Santiago Basavilbaso — Portfolio</title>
+<title>Santiago Basavilbaso — Curriculum Vitae</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -19,8 +19,7 @@
     --soft:#c8d2e8;
     --muted:#9aa7c7;
     --silhouette:#b8c4dc;
-    --dock-right: 3vw;
-    --dock-bottom: 28vh;
+    --dock-bottom: 3.2vh;
     --char-sink: clamp(10px, 1.8vmin, 20px);
   }
 
@@ -249,15 +248,17 @@
     text-align:center;
   }
 
-  /* ---------- WORK CARD ---------- */
+  /* ---------- WORK CARD (tarjeta con viñeta ✦) ---------- */
   .work-card{
     display:flex;
     align-items:center;
-    gap:1em;
-    padding:.55em;
-    background:rgba(255,255,255,.03);
-    border:1px solid rgba(184,196,220,.16);
-    border-radius:6px;
+    gap:.9em;
+    padding:.6em 1.1em .6em .9em;
+    background:rgba(10,14,26,.62);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(184,196,220,.2);
+    border-radius:10px;
     cursor:pointer;
     font-family:inherit;
     color:inherit;
@@ -266,27 +267,28 @@
     pointer-events:auto;
   }
   .work-card:hover{
-    transform:translateY(-2px);
     border-color:var(--accent);
-    background:rgba(255,255,255,.06);
+    background:rgba(16,22,40,.74);
   }
   .work-card:focus-visible{
     outline:2px solid var(--accent);
     outline-offset:3px;
   }
-  .work-thumb{
+
+  .spark{
     flex:0 0 auto;
-    width:clamp(110px, 16vw, 150px);
-    aspect-ratio:16/10;
-    border-radius:4px;
-    overflow:hidden;
-    background:#0a0e1a;
-    display:flex; align-items:center; justify-content:center;
-    position:relative;
+    font-size:clamp(1.35rem, 2.4vw, 1.75rem);
+    line-height:1;
+    color:var(--accent);
+    text-shadow:0 0 12px var(--accent), 0 0 26px rgba(143,180,255,.35);
+    transition:color .6s ease;
+    animation:sparkPulse 3s ease-in-out infinite;
   }
-  .work-thumb img{
-    width:100%; height:100%; object-fit:cover; display:block;
+  @keyframes sparkPulse{
+    0%,100%{opacity:.85; transform:scale(1)}
+    50%{opacity:1; transform:scale(1.07)}
   }
+
   .thumb-ph{
     width:100%; height:100%;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
@@ -308,30 +310,30 @@
   }
   .work-tag{
     font-family:'Montserrat',sans-serif;
-    font-size:.58rem; font-weight:500;
-    letter-spacing:.24em;
+    font-size:.55rem; font-weight:500;
+    letter-spacing:.22em;
     text-transform:uppercase;
     color:var(--accent);
   }
   .work-title{
     font-family:'Cormorant Garamond',serif;
-    font-size:clamp(1rem,1.5vw,1.15rem);
-    line-height:1.2;
+    font-size:clamp(1rem,1.5vw,1.18rem);
+    line-height:1.18;
     color:var(--ink);
   }
   .work-hint{
     font-family:'Montserrat',sans-serif;
-    font-size:.55rem; font-weight:500;
+    font-size:.52rem; font-weight:500;
     letter-spacing:.24em;
     text-transform:uppercase;
     color:var(--muted);
     margin-top:2px;
   }
 
-  /* ---------- DOCK FIJO DE FICHAS Y CTA ---------- */
+  /* ---------- DOCK FIJO CENTRADO (dentro del planeta) ---------- */
   #work-dock{
     position:fixed;
-    right:var(--dock-right);
+    left:50%;
     bottom:var(--dock-bottom);
     z-index:7;
     width:0;
@@ -340,19 +342,20 @@
   }
   #work-dock .work-card{
     position:absolute;
-    right:0;
+    left:50%;
     bottom:0;
+    transform:translate(-50%, 0);
     margin:0;
-    width:min(440px, 80vw);
+    width:min(430px, 90vw);
     max-width:none;
     opacity:0;
     pointer-events:none;
-    transition:opacity .3s ease, transform .25s ease, border-color .25s ease, background-color .25s ease;
   }
-  #work-dock .work-thumb{
-    width:clamp(110px, 13vw, 150px);
+  #work-dock .work-card:hover{
+    transform:translate(-50%, -2px);
   }
 
+  /* ---------- BOTÓN CTA ---------- */
   .cta{
     pointer-events:auto;
     display:inline-block;
@@ -373,16 +376,19 @@
   .cta:hover{
     background:var(--accent);
     color:#070b16;
-    transform:translateY(-2px);
   }
   #work-dock .cta-dock{
     position:absolute;
-    right:0;
+    left:50%;
     bottom:0;
+    transform:translate(-50%, 0);
     margin:0;
     opacity:0;
     pointer-events:none;
     transition:opacity .3s ease, background-color .3s ease, color .3s ease, transform .25s ease, border-color .3s ease;
+  }
+  #work-dock .cta-dock:hover{
+    transform:translate(-50%, -2px);
   }
 
   /* ---------- LIGHTBOX ---------- */
@@ -475,8 +481,7 @@
   @media (max-width:640px){
     :root{
       --horizon:72vh;
-      --dock-right:2vw;
-      --dock-bottom:30vh;
+      --dock-bottom: 2.6vh;
       --char-sink: clamp(8px, 2vmin, 14px);
     }
     .text-layer{height:66vh}
@@ -487,26 +492,29 @@
     .closing-dialogue .line.quote-big{font-size:clamp(1.32rem, 6.2vw, 1.75rem); line-height:1.22}
     .hero-name{font-size:clamp(1.05rem, 5.4vw, 1.5rem); letter-spacing:.14em}
     .hero-kicker{letter-spacing:.3em}
-    #work-dock .work-card{width:min(310px, 80vw); padding:.45em; gap:.55em}
-    #work-dock .work-thumb{width:70px}
-    #work-dock .work-tag{font-size:.5rem; letter-spacing:.16em}
-    #work-dock .work-title{font-size:.9rem}
-    #work-dock .work-hint{font-size:.48rem; letter-spacing:.16em}
-    #work-dock .cta-dock{padding:.85em 1.4em; font-size:.68rem; letter-spacing:.22em}
+    #work-dock .work-card{
+      width:min(340px, 88vw);
+      padding:.5em .85em .5em .75em;
+      gap:.65em;
+    }
+    #work-dock .spark{font-size:clamp(1.15rem, 5vw, 1.4rem)}
+    #work-dock .work-tag{font-size:.48rem; letter-spacing:.14em}
+    #work-dock .work-title{font-size:.95rem}
+    #work-dock .work-hint{font-size:.46rem; letter-spacing:.16em}
+    #work-dock .cta-dock{padding:.85em 1.5em; font-size:.68rem; letter-spacing:.22em}
     #closing-image{top:59vh; width:84vw}
     #closing-image img{max-height:30vh}
     .panel[data-i="7"]{padding-top:5vh}
   }
   @media (max-height:700px){
+    :root{--dock-bottom: 2.2vh}
     .char-inner.pic{height:clamp(80px, 18vmin, 150px)}
     .line{font-size:clamp(1rem, 2vw, 1.25rem)}
     .line.quote-big{font-size:clamp(1.15rem, 2.4vw, 1.55rem)}
     .closing-dialogue .line{font-size:clamp(1.15rem, 2.6vw, 1.75rem)}
     .closing-dialogue .line.quote-big{font-size:clamp(1.25rem, 2.8vw, 1.9rem)}
     .hero-name{font-size:clamp(1.15rem, 2.6vw, 1.75rem)}
-    #work-dock{--dock-bottom:26vh}
-    #work-dock .work-card{width:min(380px, 78vw)}
-    #work-dock .work-thumb{width:100px}
+    #work-dock .work-card{width:min(380px, 84vw)}
     #closing-image{top:58vh}
     #closing-image img{max-height:30vh}
   }
@@ -514,6 +522,7 @@
   @media (prefers-reduced-motion:reduce){
     .star{animation:none; opacity:.6}
     #hint{animation:none}
+    .spark{animation:none; opacity:1}
   }
 </style>
 </head>
@@ -584,8 +593,8 @@
 
     <!-- 0 · Portada -->
     <section class="panel" data-i="0">
-      <div class="hero-title">
-        <p class="hero-kicker">Portfolio</p>
+      <div class="hero-title">     
+        <p class="hero-kicker">Curriculum Vitae</p>
         <h1 class="hero-name">Santiago Basavilbaso</h1>
       </div>
       <div class="dialogue">
@@ -598,8 +607,7 @@
     <!-- 1 · Argemofin (Zorro) -->
     <section class="panel" data-i="1">
       <div class="dialogue">
-        <p class="line">— Domestícame —dijo el Zorro.</p>
-        <p class="line">— ¿Qué significa?</p>
+        <p class="line">— ¿Qué significa domesticar?</p>
         <p class="line">— Es una cosa demasiado olvidada —dijo el Zorro—. Significa crear lazos.</p>
         <p class="line">— ¿Y qué es crear lazos?</p>
         <p class="line">— Tú serás para mí único en el mundo. Yo seré para ti único en el mundo.</p>
@@ -610,10 +618,16 @@
     <!-- 2 · Radatti 1 (Farolero) -->
     <section class="panel" data-i="2">
       <div class="dialogue">
-        <p class="line">— Antes —dijo el farolero— se encendía por la mañana y se apagaba por la noche. El resto del día podía descansar y el resto de la noche podía dormir.</p>
-        <p class="line">— Ahora el planeta gira tan de prisa que ya no tiene tiempo de descansar.</p>
-        <p class="line">— Es la consigna —dijo el farolero.</p>
-      </div>
+
+  <p class="line">«Cuando enciende su farol, es como si hiciera nacer una estrella más. Es una ocupación verdaderamente útil, porque es bella.»</p>
+  <p class="line">— El planeta gira cada vez más de prisa —dijo el farolero—, y ahora no tengo ni un segundo de reposo. ¡Es terrible!</p>
+  <p class="line">— ¡Qué gracioso! —dijo el principito—. ¡Los días en tu casa duran un minuto!</p>
+  <p class="line">— No tiene nada de gracioso —dijo el farolero.</p>
+  <p class="line">— ¿Sabes? —dijo el principito—. Conozco un medio para que descanses cuando quieras...</p>
+
+
+
+            </div>
     </section>
 
     <!-- 3 · SEGEMAR Mapoteca (Geógrafo) -->
@@ -623,19 +637,16 @@
         <p class="line">— ¿Y qué es un geógrafo?</p>
         <p class="line">— Es un sabio que sabe dónde están los mares, los ríos, las ciudades, las montañas y los desiertos.</p>
         <p class="line">— ¡Por fin un oficio de verdad! —dijo el principito.</p>
-        <p class="line">— ¿Y adónde me aconsejas que vaya?</p>
-        <p class="line">— A la Tierra —respondió el geógrafo—. Tiene buena reputación.</p>
-      </div>
+        <p class="line">— Las geografías son los libros más preciosos de todos los libros —dijo el geógrafo—. Nunca pasan de moda.</p>
+       </div>
     </section>
 
     <!-- 4 · SEGEMAR Neotectónica (Baobabs) -->
     <section class="panel" data-i="4">
       <div class="dialogue">
-        <p class="line">— Es una cuestión de disciplina —me explicó más tarde el principito—. Cuando se termina de hacer el aseo de la mañana, hay que hacer también el aseo del planeta.</p>
-        <p class="line">— Hay que arrancar los baobabs mientras son pequeños —agregó—. Son muy pequeños al principio. Es fácil arrancarlos.</p>
-        <p class="line">— ¿Y si se los deja crecer?</p>
-        <p class="line">— Si se los deja crecer, ya no se pueden arrancar nunca —dijo el principito—. Invaden todo el planeta. Sus raíces horadan el planeta de parte a parte.</p>
-        <p class="line">— Y si el planeta es demasiado pequeño y los baobabs son demasiados —continué—, acaban por hacerlo estallar.</p>
+
+        <p class="line">— Hay que tener mucho cuidado con los baobabs —dijo el principito—. Si se los deja crecer, ya no se pueden arrancar nunca. Invaden todo el planeta.</p>
+        <p class="line">— Es una cuestión de disciplina —me explicó más tarde—. Cuando se termina de hacer el aseo de la mañana, hay que hacer también el aseo del planeta. Hay que dedicarse regularmente a arrancar los baobabs en cuanto se los distingue de los rosales.</p>        
       </div>
     </section>
 
@@ -653,9 +664,7 @@
     <!-- 6 · RTA (Rey) -->
     <section class="panel" data-i="6">
       <div class="dialogue">
-        <p class="line">— ¡Ah, he aquí un súbdito! —exclamó el rey cuando divisó al principito.</p>
-        <p class="line">— Acércate, para que te vea mejor.</p>
-        <p class="line">— Hay que pedir a cada uno lo que cada uno puede dar —continuó el rey.</p>
+        <p class="line">«Hay que exigir a cada uno lo que cada uno puede hacer —replicó el rey—. La autoridad reposa, en primer término, sobre la razón».</p>
       </div>
     </section>
 
@@ -669,58 +678,57 @@
 
   </div>
 
-  <!-- DOCK FIJO DE FICHAS + CTA DE CIERRE -->
+  <!-- DOCK FIJO CENTRADO ABAJO (DENTRO DEL PLANETA) -->
   <aside id="work-dock" aria-hidden="true">
-    <button class="work-card" data-work="1" aria-label="Ver ficha del proyecto">
-      <div class="work-thumb" data-thumb="1"></div>
-      <div class="work-info">
+    <button class="work-card" data-work="1" aria-label="Explorar: Manual de Procedimientos">
+      <span class="spark" aria-hidden="true">✦</span>
+      <span class="work-info">
         <span class="work-tag">Argemofin · 1995</span>
         <span class="work-title">Manual de Procedimientos</span>
-        <span class="work-hint">Ver ficha →</span>
-      </div>
+        <span class="work-hint">Explorar →</span>
+      </span>
     </button>
-    <button class="work-card" data-work="2" aria-label="Ver ficha del proyecto">
-      <div class="work-thumb" data-thumb="2"></div>
-      <div class="work-info">
+    <button class="work-card" data-work="2" aria-label="Explorar: Gestión de Subastas">
+      <span class="spark" aria-hidden="true">✦</span>
+      <span class="work-info">
         <span class="work-tag">Radatti Subastas · 1997</span>
         <span class="work-title">Gestión de Subastas</span>
-        <span class="work-hint">Ver ficha →</span>
-      </div>
+        <span class="work-hint">Explorar →</span>
+      </span>
     </button>
-    <button class="work-card" data-work="3" aria-label="Ver ficha del proyecto">
-      <div class="work-thumb" data-thumb="3"></div>
-      <div class="work-info">
+    <button class="work-card" data-work="3" aria-label="Explorar: Mapoteca">
+      <span class="spark" aria-hidden="true">✦</span>
+      <span class="work-info">
         <span class="work-tag">SEGEMAR · 2007</span>
         <span class="work-title">Mapoteca</span>
-        <span class="work-hint">Ver ficha →</span>
-      </div>
+        <span class="work-hint">Explorar →</span>
+      </span>
     </button>
-    <button class="work-card" data-work="4" aria-label="Ver ficha del proyecto">
-      <div class="work-thumb" data-thumb="4"></div>
-      <div class="work-info">
+    <button class="work-card" data-work="4" aria-label="Explorar: Proyecto Neotectónica">
+      <span class="spark" aria-hidden="true">✦</span>
+      <span class="work-info">
         <span class="work-tag">SEGEMAR · 2007</span>
         <span class="work-title">Proyecto Neotectónica</span>
-        <span class="work-hint">Ver ficha →</span>
-      </div>
+        <span class="work-hint">Explorar →</span>
+      </span>
     </button>
-    <button class="work-card" data-work="5" aria-label="Ver ficha del proyecto">
-      <div class="work-thumb" data-thumb="5"></div>
-      <div class="work-info">
+    <button class="work-card" data-work="5" aria-label="Explorar: Sistema de Subastas Electrónicas">
+      <span class="spark" aria-hidden="true">✦</span>
+      <span class="work-info">
         <span class="work-tag">Radatti · 2012</span>
         <span class="work-title">Sistema de Subastas Electrónicas</span>
-        <span class="work-hint">Ver ficha →</span>
-      </div>
+        <span class="work-hint">Explorar →</span>
+      </span>
     </button>
-    <button class="work-card" data-work="6" aria-label="Ver ficha del proyecto">
-      <div class="work-thumb" data-thumb="6"></div>
-      <div class="work-info">
-        <span class="work-tag">RTA · 2021</span>
-        <span class="work-title">Gestión Documental</span>
-        <span class="work-hint">Ver ficha →</span>
-      </div>
+    <button class="work-card" data-work="6" aria-label="Explorar: Gestión de Asuntos Legales">
+      <span class="spark" aria-hidden="true">✦</span>
+      <span class="work-info">
+        <span class="work-tag">RTA · Gerencia de Asuntos Legales · 2021</span>
+        <span class="work-title">Gestión de Asuntos Legales</span>
+        <span class="work-hint">Explorar →</span>
+      </span>
     </button>
 
-    <!-- CTA en el mismo lugar que las fichas -->
     <a class="cta cta-dock" href="mailto:hola@tudominio.com">Escribime</a>
   </aside>
 
@@ -774,19 +782,19 @@
       img: null,
       tag: 'Radatti Subastas · 1997',
       title: 'Gestión de Subastas',
-      how: 'Legajos en Access, sitio web propio con consultas dinámicas, generación automática de volantes. Cada subasta —con cientos de vehículos y propiedades mensuales— pasó de un cuello de botella a un proceso ordenado y predecible.'
+      how: 'Frente a una operatoria saturada por el crecimiento de la cartera, lideré el ordenamiento de los flujos de trabajo, la estructuración de bases de datos de legajos y la automatización de procesos para eliminar cuellos de botella. Aseguré la ejecución integral y en término de subastas prendarias e hipotecarias (300 a 400 vehículos y 20 inmuebles por mes): constatación documental de lotes, publicación de edictos dentro de los plazos legales, difusión, boletos de venta, liquidaciones y rendiciones de cuentas. Esta sistematización permitió que el titular delegara la urgencia administrativa y se concentrara en captar nuevos clientes y optimizar los valores de venta.'
     },
     3: {
       img: null,
       tag: 'SEGEMAR · 2007',
       title: 'Mapoteca',
-      how: 'Inventario y clasificación de mapas históricos. Dos PCs con Windows 98, sin red, con diskettes. Sistema de carga con código de colores entre la geógrafa y el dataentry. Consulta por coordenadas geográficas con XML y Flash. El impacto fue inmediato: los geólogos empezaron a consultar el inventario sin depender de la memoria de quien se jubilaba.'
+      how: 'Para poner en valor más de 4.000 mapas históricos (1890–2005) dispersos sin registro digital y con severas limitaciones de hardware, diseñé la arquitectura de datos y los flujos de carga del inventario cartográfico de SEGEMAR. Estructuré el sistema de catalogación por regiones, escalas y períodos, sumando un módulo de trazabilidad de préstamos y devoluciones por investigador y especialidad, además de un buscador visual interactivo por coordenadas geográficas sobre mapa. Esta solución permitió que geólogos y científicos accedieran al acervo con precisión inmediata, liberando al equipo técnico de búsquedas manuales para enfocarse en la investigación y la divulgación académica.'
     },
     4: {
       img: null,
       tag: 'SEGEMAR · 2007',
       title: 'Proyecto Neotectónica',
-      how: 'La misma disciplina del principito con los baobabs: conocer las raíces profundas antes de que se vuelvan un problema. Relevé el sistema anterior y rediseñé el modelo en tres niveles —Bloques, Fallas y Trazas—, con formularios validados, reportes PDF y consultas dinámicas. Quince años después, la estructura sigue vigente como núcleo operativo del organismo e integrada al visor SIGAM: mapear las fallas de la tierra para saber dónde puede partirse el planeta, y prevenirlo.'
+      how: 'Para el Inventario Nacional de Fallas y Deformaciones Cuaternarias, un equipo interinstitucional de geólogos enfrentaba un bloqueo operativo debido a un sistema enlatado rígido y sin soporte técnico que impedía registrar información bibliográfica compleja. En trabajo conjunto con los investigadores de distintos puntos del país, traduje los criterios geológicos (estructuras, fallas y pliegues) en un modelo de datos relacional a medida, con interfaces de carga descentralizada y consolidación periódica. Esta arquitectura destrabó el relevamiento científico nacional y demostró tal solidez conceptual que, más de 16 años después, continúa siendo la base estructural sobre la que operan las consultas del organismo.'
     },
     5: {
       img: null,
@@ -796,9 +804,9 @@
     },
     6: {
       img: null,
-      tag: 'RTA · 2021',
-      title: 'Gestión Documental',
-      how: 'Modelo de datos concurrente para reemplazar el cuello de botella contractual. Script que extrajo datos filiatorios de miles de borradores recorriendo carpetas; modelo con diez tablas y más de 5000 registros por tabla principal; digitalización con OCR de cajas enteras; clasificación en tres temas (Infraestructura, Producción, RRHH) y capas transversales. Resultado: contratos listos para firmar en un día y búsqueda histórica en tiempo real.'
+      tag: 'RTA · Gerencia de Asuntos Legales · 2021',
+      title: 'Gestión de Asuntos Legales',
+      how: 'Cuando llegué, la radio tenía una fecha límite que no perdonaba: si los contratos artísticos no estaban firmados antes de salir al aire, la programación entera se trababa. A la vez, la memoria de la empresa —documentación patrimonial, contratos, oficios e intimaciones judiciales— vivía dispersa en cientos de cajas.\n\nMe hice cargo de todo el circuito: coordiné la firma de contratos artísticos y acuerdos de retiro voluntario, y ordené la documentación histórica en tres grandes temas —infraestructura, producción y recursos humanos— y capas transversales de contratos, notificaciones, conflictos y causas judiciales. Digitalicé y clasifiqué el archivo, diseñé la búsqueda en tiempo real que el área legal necesita cuando recibe una intimación con plazo, y armé las alertas para que los contratos llegaran a tiempo a cada firma.\n\nEl resultado no fue una base de datos: fue tranquilidad. El día de la firma, los contratos estaban listos. Y cuando llegaba un oficio judicial, la respuesta aparecía en minutos donde antes había días de búsqueda.'
     }
   };
 
@@ -821,12 +829,6 @@
     }
   }
 
-  document.querySelectorAll('[data-thumb]').forEach(function(el){
-    const idx = Number(el.dataset.thumb);
-    const work = WORKS[idx];
-    if (work) renderThumb(el, work);
-  });
-
   const lb = document.getElementById('lightbox');
   const lbMedia = document.getElementById('lbMedia');
   const lbTag = document.getElementById('lbTag');
@@ -839,7 +841,9 @@
     if (!work) return;
     lbTag.textContent = work.tag;
     lbTitle.textContent = work.title;
-    lbHow.textContent = work.how;
+    lbHow.innerHTML = String(work.how).split('\n\n').map(function(p){
+      return '<span style="display:block; margin-bottom:.7em">' + p + '</span>';
+    }).join('');
     renderThumb(lbMedia, work);
     lb.hidden = false;
     requestAnimationFrame(function(){ lb.classList.add('open'); });
@@ -948,7 +952,6 @@
       }
     });
 
-    // CTA en el dock cuando llega el cierre (capítulo 7)
     if (dockCta) {
       if (nearest === N - 1) {
         const d = Math.abs(current - (N - 1));
